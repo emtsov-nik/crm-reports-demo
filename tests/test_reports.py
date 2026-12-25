@@ -98,3 +98,12 @@ def test_api_and_excel(db):
     page = client.get("/deal-stages")
     assert page.status_code == 200 and '<div id="root">' in page.text
     assert client.get("/api/unknown").status_code == 404
+
+
+def test_previous_period_comparison(conn):
+    k = reports.kc_with_previous(conn, *DEC)
+    assert k["previous"]["start"] == "2026-11-07" and k["previous"]["end"] == "2026-11-30"
+    assert k["previous"]["total"] == reports.kc_conversion(conn, date(2026, 11, 7), date(2026, 11, 30))["total"]
+    d = reports.dashboard(conn, *DEC)
+    assert d["previous"]["won"] > 0
+    assert sum(w["revenue"] for w in d["weekly"]) == d["summary"]["revenue"]
