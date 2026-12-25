@@ -45,11 +45,6 @@ tr.group th { background: var(--total); font-weight: 700; } .indent { padding-le
 .note { background: var(--warnbg); color: var(--warn); padding: 8px 12px; border-radius: 7px; margin: 0 0 12px; font-size: 14px; }
 .error { color: var(--error); }
 .how { margin-top: 12px; color: var(--muted); font-size: 14px; } .how summary { cursor: pointer; color: var(--ink); font-weight: 600; } .how p { margin: 6px 0; }
-.legend { display: flex; gap: 14px; align-items: center; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
-.sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: -8px; } .sw.kc { background: var(--kc); } .sw.sales { background: var(--sales); }
-.bars { display: flex; align-items: flex-end; gap: 2px; height: 220px; border-bottom: 1px solid var(--line); }
-.bar { flex: 1; display: flex; flex-direction: column-reverse; height: 100%; min-width: 3px; }
-.bar .kc { background: var(--kc); } .bar .sales { background: var(--sales); }
 dialog.drill { width: min(1100px, 94vw); max-height: 86vh; border: 0; border-radius: 12px; padding: 18px 20px; box-shadow: 0 20px 60px rgb(0 0 0 / .25); }
 dialog.drill::backdrop { background: rgb(18 38 63 / .45); }
 .drill-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; } .drill-head h2 { margin: 0; font-size: 18px; }
@@ -57,3 +52,11 @@ dialog.drill::backdrop { background: rgb(18 38 63 / .45); }
   .layout { grid-template-columns: 1fr; } .side { flex-direction: row; flex-wrap: wrap; padding: 10px; } .brand { width: 100%; padding-bottom: 6px; }
   main { padding: 18px 16px 40px; } .kpis { grid-template-columns: repeat(2, 1fr); } .two { grid-template-columns: 1fr; } .btn { margin-left: 0; }
 }
+.chart { margin: 0; }
+.chart figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 10px; }
+.chart figcaption b { font-size: 16px; }
+.chart figcaption span { color: var(--muted); font-size: 13px; }
+.recharts-legend-item-text { color: var(--muted) !important; }
+.up { color: #0b7a3e; } .down { color: #b3261e; }
+.deltas { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: 13px; color: var(--muted); }
+.kpi small b { font-size: inherit; font-weight: 700; }
