@@ -103,6 +103,16 @@ def kc_conversion(conn, start: date, end: date) -> dict:
     }
 
 
+def kc_with_previous(conn, start: date, end: date) -> dict:
+    """Конверсия КЦ и тот же отчёт за предыдущий период такой же длины, для сравнения."""
+    current = kc_conversion(conn, start, end)
+    prev_start, prev_end = previous_period(start, end)
+    prev = kc_conversion(conn, prev_start, prev_end)
+    current["previous"] = {"start": str(prev_start), "end": str(prev_end), "total": prev["total"],
+                           "rows": {r["employee"]: r for r in prev["rows"]}}
+    return current
+
+
 def kc_details(conn, start: date, end: date, category: str, employee: str | None) -> list[dict]:
     ids = [r["lead_id"] for r in kc_rows(conn, start, end)
            if r["category"] == category and (employee in (None, "Итого") or r["employee"] == employee)]
@@ -198,12 +208,22 @@ def mortgage_details(conn, start, end, section: str, key: str, complex_name: str
 
 # ── Дашборд ───────────────────────────────────────────────────────────────
 
+def previous_period(start: date, end: date) -> tuple[date, date]:
+    """Предыдущий период такой же длины, сразу перед выбранным."""
+    length = (end - start).days + 1
+    return start - timedelta(days=length), start - timedelta(days=1)
+
+
 def dashboard(conn, start: date, end: date) -> dict:
+    def summary(a, b):
+        s = dict(conn.execute(sql("dashboard"), period(a, b)).fetchone())
+        s["conversion"] = pct(s["won"], s["new_sales"])
+        return s
     p = period(start, end)
-    s = dict(conn.execute(sql("dashboard"), p).fetchone())
-    s["conversion"] = pct(s["won"], s["new_sales"])
     return {
-        "summary": s,
+        "summary": summary(start, end),
+        "previous": summary(*previous_period(start, end)),
+        "weekly": [dict(r) for r in conn.execute(sql("dashboard_weekly"), p)],
         "managers": [dict(r) for r in conn.execute(sql("dashboard_managers"), p)],
         "daily": [dict(r) for r in conn.execute(sql("dashboard_daily"), p)],
     }

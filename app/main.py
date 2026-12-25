@@ -40,7 +40,7 @@ def create_app(db_path: str | None = None) -> FastAPI:
 
     @app.get("/api/kc")
     def kc(start: date | None = None, end: date | None = None):
-        return reports.kc_conversion(conn, *span(start, end))
+        return reports.kc_with_previous(conn, *span(start, end))
 
     @app.get("/api/kc/details")
     def kc_details(category: str, employee: str | None = None, start: date | None = None, end: date | None = None):
