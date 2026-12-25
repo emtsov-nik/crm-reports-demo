@@ -1,5 +1,6 @@
 import { Fragment, useState } from 'react'
 import { useReport, num, pct, rub, mln } from '../api'
+import { ChartBox, NEUTRAL, SERIES, StackedBars } from '../charts'
 import { excelHref, Header, Period, PeriodFilter, Status } from '../components'
 
 interface Group {
@@ -33,6 +34,14 @@ export default function Objects({ period, setPeriod }: { period: Period; setPeri
             <div className="kpi"><span>Продано за период</span><b>{num(sum('sold_in_period'))}</b><small>{mln(sum('revenue_in_period'))}</small></div>
             <div className="kpi"><span>Продано всего</span><b>{num(sum('sold'))}</b><small>{mln(sum('revenue'))}</small></div>
             <div className={`kpi${data.mismatches.length ? ' warn' : ''}`}><span>Расхождений</span><b>{num(data.mismatches.length)}</b><small>Profitbase ≠ amoCRM</small></div>
+          </section>
+          <section className="panel">
+            <ChartBox title="Квартиры по ЖК" note="Продано, в брони и свободно по данным amoCRM" height={Math.max(180, byComplex.size * 46 + 40)}>
+              <StackedBars label="complex" data={[...byComplex.entries()].map(([complex, groups]) => {
+                const flats = groups.find((g) => g.type === 'Квартира')
+                return { complex, sold: flats?.sold ?? 0, booked: flats?.booked ?? 0, free: flats?.free ?? 0 }
+              })} parts={[{ key: 'sold', name: 'Продано', color: SERIES[0] }, { key: 'booked', name: 'Бронь', color: SERIES[1] }, { key: 'free', name: 'Свободно', color: NEUTRAL }]} />
+            </ChartBox>
           </section>
           <section className="panel">
             <div className="scroll"><table className="report">
